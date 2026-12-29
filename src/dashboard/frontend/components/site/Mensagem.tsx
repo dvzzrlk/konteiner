@@ -131,7 +131,7 @@ export function Mensagem({ cena, uso, quando, imagem, className }: { cena: NomeC
 			{uso && (
 				<p className="mb-1.5 flex items-center gap-1.5 pl-[18px] text-xs text-muted-foreground sm:text-[13px]">
 					<span aria-hidden className="mt-2 h-3 w-6 shrink-0 border-l-2 border-t-2 border-forte sm:w-7" />
-					<img src={`/site/avatar-${uso.autor}.webp`} alt="" className="h-4 w-4" />
+					<img src={`/site/avatar-${uso.autor.toLowerCase()}.webp`} alt="" className="h-4 w-4" />
 					<span className="font-semibold text-foreground">{uso.autor}</span> usou
 					<span className="bg-foreground/15 px-1 font-semibold text-foreground">{uso.comando}</span>
 				</p>
@@ -142,7 +142,7 @@ export function Mensagem({ cena, uso, quando, imagem, className }: { cena: NomeC
 				</span>
 				<div className="min-w-0 max-w-[560px] flex-1">
 					<p className="mb-1.5 flex flex-wrap items-center gap-x-2 text-[15px]">
-						<span className="font-bold">eaebot</span>
+						<span className="font-bold">Konteiner</span>
 						<span className="bg-primary px-1 font-mono text-[10px] font-semibold leading-4 text-primary-foreground">APP</span>
 						<span className="text-xs text-muted-foreground">{quando}</span>
 					</p>

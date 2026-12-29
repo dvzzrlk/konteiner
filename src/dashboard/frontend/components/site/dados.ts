@@ -48,7 +48,7 @@ export type Canal = {
 export type Cena = {
 	chave: NomeCena;
 	comando: string;
-	autor: "ana" | "leo" | "brunno";
+	autor: "Alyson" | "Leo";
 	opcoes: [string, string][];
 };
 
@@ -63,11 +63,11 @@ export const CANAIS: Canal[] = [
 ];
 
 export const CENAS: Cena[] = [
-	{ chave: "tempocall", comando: "/tempocall", autor: "ana", opcoes: [] },
-	{ chave: "primeiradama", comando: "/primeiradama", autor: "leo", opcoes: [] },
-	{ chave: "castigar", comando: "/castigar", autor: "brunno", opcoes: [["membro", "@leo"], ["motivo", "Flood no chat"], ["tempo", "1 hora"]] },
-	{ chave: "chat", comando: "/chat", autor: "ana", opcoes: [] },
-	{ chave: "ping", comando: "/ping", autor: "ana", opcoes: [] },
+	{ chave: "tempocall", comando: "/tempocall", autor: "Alyson", opcoes: [] },
+	{ chave: "primeiradama", comando: "/primeiradama", autor: "Leo", opcoes: [] },
+	{ chave: "castigar", comando: "/castigar", autor: "Alyson", opcoes: [["membro", "@leo"], ["motivo", "Flood no chat"], ["tempo", "1 hora"]] },
+	{ chave: "chat", comando: "/chat", autor: "Alyson", opcoes: [] },
+	{ chave: "ping", comando: "/ping", autor: "Alyson", opcoes: [] },
 ];
 
 export type Grupo = {

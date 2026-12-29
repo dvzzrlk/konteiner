@@ -9,9 +9,9 @@ import { cn } from "@/lib/utils";
 
 const MAX_SUGESTOES = 5;
 const MEMBROS: [string, [string, string][]][] = [
-	["Moderador", [["brunno", "Online"]]],
-	["Membro", [["ana", "Em call"], ["leo", "Online"]]],
-	["Bots", [["eaebot", "/ping"]]],
+	["Moderador", [["Alyson", "Online"]]],
+	["Membro", [["Ana", "Em call"], ["Leo", "Online"]]],
+	["Bots", [["Konteiner", "/ping"]]],
 ];
 const GRUPOS_DE_CANAIS = [...new Set(CANAIS.map((c) => c.grupo))];
 
@@ -35,6 +35,7 @@ export function ServidorDiscord({ comandos }: { comandos: ComandoBot[] }) {
 
 	const cena = CENAS[indice];
 	const noChat = !canal.cena;
+	const autor = noChat ? cena.autor : "Alyson";
 	const passos = cena.comando.length + cena.opcoes.length + 1;
 	const passo = semMovimento ? passos : letras;
 	const enviado = passo >= passos;
@@ -120,9 +121,9 @@ export function ServidorDiscord({ comandos }: { comandos: ComandoBot[] }) {
 					))}
 				</nav>
 				<div className="flex h-14 shrink-0 items-center gap-2.5 border-t border-border bg-background px-3">
-					<img src={`/site/avatar-${noChat ? cena.autor : "ana"}.webp`} alt="" className="h-8 w-8" />
+					<img src={`/site/avatar-${autor.toLowerCase()}.webp`} alt="" className="h-8 w-8" />
 					<div className="min-w-0 leading-tight">
-						<p className="truncate text-sm font-bold">{noChat ? cena.autor : "ana"}</p>
+						<p className="truncate text-sm font-bold">{autor}</p>
 						<p className="text-xs text-muted-foreground">Online</p>
 					</div>
 				</div>
@@ -162,7 +163,7 @@ export function ServidorDiscord({ comandos }: { comandos: ComandoBot[] }) {
 				<div className="relative shrink-0 px-3 pb-4 sm:px-5">
 					{noChat && popup.length > 0 && (
 						<div className="absolute inset-x-3 bottom-full mb-2 border border-border bg-popover sm:inset-x-5">
-							<p className="flex items-center gap-2 border-b border-border px-3 py-2 text-xs font-bold text-muted-foreground"><Logo tamanho={16} titulo="" /> eaebot</p>
+							<p className="flex items-center gap-2 border-b border-border px-3 py-2 text-xs font-bold text-muted-foreground"><Logo tamanho={16} titulo="" /> Konteiner</p>
 							<ul>
 								{popup.map((c, i) => {
 									const destaque = !lista && c.nome === cena.comando;
@@ -172,7 +173,7 @@ export function ServidorDiscord({ comandos }: { comandos: ComandoBot[] }) {
 												<span className="block text-sm font-bold">{c.nome}</span>
 												<span className={cn("block truncate text-xs", destaque ? "opacity-75" : "text-muted-foreground")}>{c.descricao}</span>
 											</span>
-											<span className={cn("hidden shrink-0 text-xs sm:block", destaque ? "opacity-75" : "text-muted-foreground")}>eaebot</span>
+											<span className={cn("hidden shrink-0 text-xs sm:block", destaque ? "opacity-75" : "text-muted-foreground")}>Konteiner</span>
 										</>
 									);
 									return (
@@ -227,15 +228,15 @@ export function ServidorDiscord({ comandos }: { comandos: ComandoBot[] }) {
 						<p className="rotulo mb-2 px-1 text-muted-foreground">{cargo} · {pessoas.length}</p>
 						{pessoas.map(([nome, estado]) => (
 							<div key={nome} className="flex items-center gap-2.5 px-1 py-1.5">
-								{nome === "eaebot" ? (
+								{nome === "Konteiner" ? (
 									<span className="flex h-8 w-8 shrink-0 items-center justify-center border border-border bg-background"><Logo tamanho={18} titulo="" /></span>
 								) : (
-									<img src={`/site/avatar-${nome}.webp`} alt="" className="h-8 w-8 shrink-0" />
+									<img src={`/site/avatar-${nome.toLowerCase()}.webp`} alt="" className="h-8 w-8 shrink-0" />
 								)}
 								<div className="min-w-0 leading-tight">
 									<p className="flex items-center gap-1.5 truncate text-sm font-bold">
 										{nome}
-										{nome === "eaebot" && <span className="bg-primary px-1 font-mono text-[9px] font-semibold leading-[14px] text-primary-foreground">APP</span>}
+										{nome === "Konteiner" && <span className="bg-primary px-1 font-mono text-[9px] font-semibold leading-[14px] text-primary-foreground">APP</span>}
 									</p>
 									<p className="truncate text-xs text-muted-foreground">{estado}</p>
 								</div>

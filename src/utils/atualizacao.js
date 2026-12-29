@@ -31,7 +31,7 @@ function ehMaisNova(candidata, atual) {
 
 async function buscarUltima() {
 	const res = await fetch(`https://api.github.com/repos/${REPO}/releases/latest`, {
-		headers: { Accept: "application/vnd.github+json", "User-Agent": "eaebot" },
+		headers: { Accept: "application/vnd.github+json", "User-Agent": "Konteiner" },
 		signal: AbortSignal.timeout(TEMPO_LIMITE_MS),
 	});
 	if (res.status === 404) return null;

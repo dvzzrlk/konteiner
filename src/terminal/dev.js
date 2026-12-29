@@ -79,7 +79,7 @@ function ligarBot() {
 	ligadoEm = Date.now();
 	const processo = spawn(process.execPath, ["src/index.js", ...repassar], {
 		cwd: RAIZ,
-		env: { ...process.env, EAEBOT_TERMINAL: "1", ...(soBot ? {} : { FRONTEND_SEPARADO: "true" }) },
+		env: { ...process.env, KONTEINER_TERMINAL: "1", ...(soBot ? {} : { FRONTEND_SEPARADO: "true" }) },
 		stdio: ["ignore", "pipe", "pipe"],
 		windowsHide: true,
 	});

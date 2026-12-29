@@ -47,7 +47,7 @@ export function EditorMensagem({
 	disabled = false,
 	cor = "#FFFFFF",
 	imagemUrl = null,
-	botName = "eaebot",
+	botName = "Konteiner",
 	botAvatar = null,
 	efemera = false,
 }: {

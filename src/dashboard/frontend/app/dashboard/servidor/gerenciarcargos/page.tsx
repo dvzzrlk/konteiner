@@ -93,7 +93,7 @@ function PreviewDiscord({
 				<div className="h-10 w-10 shrink-0 rounded-discord bg-[#5865f2]" />
 				<div className="min-w-0 flex-1">
 					<div className="mb-1 flex items-center gap-2 text-sm">
-						<span className="font-semibold text-white">eaebot</span>
+						<span className="font-semibold text-white">Konteiner</span>
 						<span className="rounded-[3px] bg-[#5865f2] px-1 text-[10px] font-semibold text-white">
 							APP
 						</span>

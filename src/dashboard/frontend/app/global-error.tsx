@@ -14,7 +14,7 @@ export default function GlobalError({ error, reset }: { error: Error & { digest?
 
 	useEffect(() => {
 		try {
-			const tema = localStorage.getItem("eaebot:tema");
+			const tema = localStorage.getItem("konteiner:tema");
 			const claro = tema === "light" || (tema === "system" && window.matchMedia("(prefers-color-scheme: light)").matches);
 			document.documentElement.classList.toggle("light", claro);
 			document.documentElement.classList.toggle("dark", !claro);

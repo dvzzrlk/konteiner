@@ -3,7 +3,7 @@ const { stripVTControlCharacters } = require("node:util");
 const { montar, lerConsole, localDaPilha } = require("./formato");
 
 const MARCA = "\x1e";
-const filho = process.env.EAEBOT_TERMINAL === "1";
+const filho = process.env.KONTEINER_TERMINAL === "1";
 const detalhado = process.argv.includes("--verbose") || process.argv.includes("--detalhado");
 const original = { log: console.log, error: console.error, warn: console.warn, info: console.info, debug: console.debug };
 let tela = null;

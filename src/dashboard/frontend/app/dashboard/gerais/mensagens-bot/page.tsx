@@ -311,7 +311,7 @@ export default function MensagensBotPage() {
 				enviado: true,
 			})) as PreviewCtx["emojis"],
 			emojisPadrao,
-			botName: dados?.previa.bot_nome ?? "eaebot",
+			botName: dados?.previa.bot_nome ?? "Konteiner",
 			botAvatar: dados?.previa.bot_avatar ?? null,
 		}),
 		[emojis, emojisPadrao, dados]

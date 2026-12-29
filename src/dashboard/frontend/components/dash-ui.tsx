@@ -2,7 +2,6 @@ import { ReactNode } from "react";
 import { cn } from "@/lib/utils";
 import type { LucideIcon } from "lucide-react";
 import { Logo } from "@/components/marca/Logo";
-import { FundoMovimento } from "@/components/marca/FundoMovimento";
 
 export function SectionLabel({
 	children,
@@ -209,7 +208,6 @@ export function EmptyState({
 				className,
 			)}
 		>
-			<FundoMovimento cena="vazio" />
 			{Icon && (
 				<span className="relative mb-4 flex h-12 w-12 items-center justify-center border border-forte bg-background text-foreground">
 					<Icon className="h-5 w-5" />

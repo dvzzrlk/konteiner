@@ -1,18 +1,7 @@
-import type { CSSProperties } from "react";
 import { cn } from "@/lib/utils";
+import type { CSSProperties } from "react";
 
 type Peca = { n: 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8; x: number; y: number; s: number; o: number };
-
-const ARQUIVOS: Record<Peca["n"], string> = {
-	1: "eae-01-movimento-direita",
-	2: "eae-02-movimento-esquerda",
-	3: "eae-03-movimento-cima",
-	4: "eae-04-movimento-baixo",
-	5: "eae-05-movimento-superior-direita",
-	6: "eae-06-movimento-inferior-esquerda",
-	7: "eae-07-movimento-superior-esquerda",
-	8: "eae-08-movimento-inferior-direita",
-};
 
 const CENAS = {
 	entrada: [
@@ -45,16 +34,13 @@ export function FundoMovimento({ cena = "entrada", className }: { cena?: keyof t
 		<div aria-hidden className={cn("fundo-movimento", className)}>
 			{(["branco", "preto"] as const).map((tom) =>
 				(CENAS[cena] as Peca[]).map((p) => (
-					<img
+					<span
 						key={`${tom}${p.n}`}
-						src={`/motion/${tom}/${ARQUIVOS[p.n]}.webp`}
-						alt=""
-						decoding="async"
-						loading="lazy"
-						draggable={false}
-						className={tom === "branco" ? "light:hidden" : "hidden light:block"}
+						className={cn("fundo-marca", tom === "branco" ? "light:hidden" : "hidden light:block")}
 						style={{ left: `${p.x}%`, top: `${p.y}%`, "--s": p.s, "--o": p.o } as CSSProperties}
-					/>
+					>
+						KTN
+					</span>
 				)),
 			)}
 		</div>

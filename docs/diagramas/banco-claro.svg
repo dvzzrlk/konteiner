@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1240 3112" width="1240" height="3112" role="img" aria-label="Diagrama do banco de dados do eaebot, com 78 coleções agrupadas por área e ligadas ao servidor pelo guildID.">
-<title>Diagrama do banco de dados do eaebot, com 78 coleções agrupadas por área e ligadas ao servidor pelo guildID.</title>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1240 3112" width="1240" height="3112" role="img" aria-label="Diagrama do banco de dados do Konteiner, com 78 coleções agrupadas por área e ligadas ao servidor pelo guildID.">
+<title>Diagrama do banco de dados do Konteiner, com 78 coleções agrupadas por área e ligadas ao servidor pelo guildID.</title>
 <style>text{font-family:Inter,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif}.m{font-family:"JetBrains Mono",ui-monospace,Consolas,Menlo,monospace}</style>
 <defs><marker id="s" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#0a0a0a"/></marker></defs>
 <rect x=".5" y=".5" width="1239" height="3111" fill="#fafafa" stroke="#dcdcdc"/>

@@ -13,7 +13,7 @@ const texto = Inter({ subsets: ["latin"], variable: "--fonte-texto" });
 const mono = JetBrains_Mono({ subsets: ["latin"], variable: "--fonte-mono" });
 
 export const metadata: Metadata = {
-	title: { default: "eaebot", template: "%s · eaebot" },
+	title: { default: "Konteiner", template: "%s · Konteiner" },
 	description:
 		"Bot de Discord de código aberto: proteção, moderação, tickets, VIP e social, com um painel para deixar do seu jeito.",
 };
@@ -29,7 +29,7 @@ export default function RootLayout({
 				<ThemeProvider
 					attribute="class"
 					defaultTheme="dark"
-					storageKey="eaebot:tema"
+					storageKey="konteiner:tema"
 					themes={["light", "dark"]}
 				>
 					<TooltipProvider delayDuration={200}>

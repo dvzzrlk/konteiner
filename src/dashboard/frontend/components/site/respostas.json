@@ -31,7 +31,7 @@
 					"itens": [
 						{
 							"tipo": "texto",
-							"texto": "## [[e:msg]] Chat de ana\n**Este mês:** 1.204 mensagens · #3\n**No total:** 18.320 mensagens · #2"
+							"texto": "## [[e:msg]] Chat de Alyson\n**Este mês:** 1.204 mensagens · #3\n**No total:** 18.320 mensagens · #2"
 						},
 						{
 							"tipo": "linha"
@@ -103,7 +103,7 @@
 						},
 						{
 							"tipo": "texto",
-							"texto": "**1.** [[@ana]] · desde [[t:há 12 dias]]"
+							"texto": "**1.** [[@Alyson]] · desde [[t:há 12 dias]]"
 						},
 						{
 							"tipo": "linha"
@@ -230,11 +230,11 @@
 					"itens": [
 						{
 							"tipo": "texto",
-							"texto": "# [[e:star]] Bem-vindo(a), ana!"
+							"texto": "# [[e:star]] Bem-vindo(a), Alyson!"
 						},
 						{
 							"tipo": "texto",
-							"texto": "[[@ana]], que bom ter você em **Sala 7**! Agora somos **1.284** membros."
+							"texto": "[[@Alyson]], que bom ter você em **Sala 7**! Agora somos **1.284** membros."
 						},
 						{
 							"tipo": "imagem",

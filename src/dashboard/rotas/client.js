@@ -314,7 +314,7 @@ router.post("/api/bot/config/reset", async (req, res) => {
 		}
 		const botConfig = await BotModel.obterConfig(client.user.id);
 		await botConfig.atualizarConfig({
-			nome: "eaebot",
+			nome: "Konteiner",
 			avatar: "",
 			prefixo: "!",
 			idioma: "pt-BR",
@@ -476,13 +476,9 @@ router.get("/api/bot/devs", async (req, res) => {
 	try {
 		const devs = [
 			{
-				nome: "brunno",
-				id_discord: "687022032726392839",
-				fetch: true,
-				instagram: "brunno.xw",
-				github: "brunnoxw",
-				twitter: "capotagrelo",
-				frase_fav: "Não to entre os melhores, eu sou o melhor",
+				id: "alyson",
+				nome: "Alyson",
+				frase_fav: "Konteiner, do seu jeito.",
 				cargos: [
 					{
 						nome: "Owner",
@@ -503,8 +499,6 @@ router.get("/api/bot/devs", async (req, res) => {
 						id: "ux",
 					},
 				],
-				nitro: "2022-11-08T22:25:29.761673+00:00",
-				boost: "2023-01-09T04:32:59.108000+00:00",
 			},
 		];
 		const devsComAtividades = await Promise.all(

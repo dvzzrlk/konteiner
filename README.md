@@ -1,13 +1,15 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="src/assets/marca/eae-logo-branco.svg">
-  <img src="src/assets/marca/eae-logo-preto.svg" alt="eae" width="140">
+  <source media="(prefers-color-scheme: dark)" srcset="src/assets/marca/konteiner-logo-branco.svg">
+  <img src="src/assets/marca/konteiner-logo-preto.svg" alt="KTN" width="140">
 </picture>
 
-# eaebot
+# Konteiner
 
 **Plataforma de gestão para servidores de Discord: bot, API e painel web em um só projeto.**
+
+> Projeto baseado no [eaebot original](https://github.com/brunnoxw/eaebot), conforme a licença.
 
 Proteção anti-nuke, moderação, tickets, sistemas sociais, VIP, staff e um editor visual de mensagens, tudo configurado pelo painel.
 
@@ -15,7 +17,7 @@ Proteção anti-nuke, moderação, tickets, sistemas sociais, VIP, staff e um ed
 [![discord.js](https://img.shields.io/badge/discord.js-14-0a0a0a?style=flat-square&logo=discord&logoColor=white)](https://discord.js.org/)
 [![Next.js](https://img.shields.io/badge/Next.js-15-0a0a0a?style=flat-square&logo=nextdotjs&logoColor=white)](https://nextjs.org/)
 [![MongoDB](https://img.shields.io/badge/MongoDB-Mongoose%208-0a0a0a?style=flat-square&logo=mongodb&logoColor=white)](https://mongoosejs.com/)
-[![Licença](https://img.shields.io/badge/licença-eaebot-0a0a0a?style=flat-square)](LICENSE)
+[![Licença](https://img.shields.io/badge/licença-konteiner-0a0a0a?style=flat-square)](LICENSE)
 
 </div>
 
@@ -23,7 +25,7 @@ Proteção anti-nuke, moderação, tickets, sistemas sociais, VIP, staff e um ed
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/diagramas/resumo-escuro.svg">
-  <img src="docs/diagramas/resumo-claro.svg" alt="Como o eaebot funciona: comandos chegam pelo Discord ao bot, e ajustes chegam pelo painel à API. Os dois usam os mesmos sistemas de proteção, moderação, tickets, VIP, social e auditoria, e os dados ficam no MongoDB." width="100%">
+  <img src="docs/diagramas/resumo-claro.svg" alt="Como o Konteiner funciona: comandos chegam pelo Discord ao bot, e ajustes chegam pelo painel à API. Os dois usam os mesmos sistemas de proteção, moderação, tickets, VIP, social e auditoria, e os dados ficam no MongoDB." width="100%">
 </picture>
 
 Cada instalação cuida de **um servidor**. O que você muda no painel vale na hora, sem reiniciar o bot.
@@ -34,7 +36,7 @@ Cada instalação cuida de **um servidor**. O que você muda no painel vale na h
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/diagramas/projeto-escuro.svg">
-  <img src="docs/diagramas/projeto-claro.svg" alt="Arquitetura do eaebot: pessoas usam o Discord ou o painel, que chegam ao bot e à API no mesmo processo Node.js, com regras compartilhadas, MongoDB e serviços externos." width="100%">
+  <img src="docs/diagramas/projeto-claro.svg" alt="Arquitetura do Konteiner: pessoas usam o Discord ou o painel, que chegam ao bot e à API no mesmo processo Node.js, com regras compartilhadas, MongoDB e serviços externos." width="100%">
 </picture>
 
 </details>
@@ -45,7 +47,7 @@ Cada instalação cuida de **um servidor**. O que você muda no painel vale na h
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/diagramas/banco-escuro.svg">
-  <img src="docs/diagramas/banco-claro.svg" alt="Diagrama do banco de dados do eaebot, com 78 coleções agrupadas por área e ligadas ao servidor pelo guildID." width="100%">
+  <img src="docs/diagramas/banco-claro.svg" alt="Diagrama do banco de dados do Konteiner, com 78 coleções agrupadas por área e ligadas ao servidor pelo guildID." width="100%">
 </picture>
 
 </details>
@@ -118,7 +120,7 @@ O terminal mostra cada parte iniciando e avisa quando estiver tudo certo. O pain
 | `TOKEN` | sim | Token do bot |
 | `ID_BOT` | sim | ID da aplicação |
 | `ID_SERVIDOR` | sim | Servidor administrado pela instalação |
-| `DATABASE` | sim | String de conexão do MongoDB |
+| `DATABASE` | sim | String de conexão do MongoDB; na Square Cloud, `MONGO_URL` também é aceito |
 | `DEVS` | sim | IDs dos donos, separados por vírgula |
 | `CLIENT_SECRET`, `SCOPES`, `REDIRECT_URI` | sim | Login com Discord |
 | `JWT_SECRET` e `SESSION_SECRET` | sim | Segredos aleatórios, diferentes entre si |
@@ -129,6 +131,8 @@ O terminal mostra cada parte iniciando e avisa quando estiver tudo certo. O pain
 | `ENVIAR_EMOJIS_APP` | não | Com `true`, sincroniza `src/assets/emojis` com a aplicação |
 | `FRONTEND_SEPARADO` | não | Com `true`, o painel roda fora do processo do bot. Para servir tudo junto, deixe vazia |
 | `FRONTEND_URL` e `API_URL` | não | Endereços públicos do painel e da API |
+
+O banco configurado agora se chama `konteiner`. O MongoDB não transfere dados do banco antigo automaticamente; migre as coleções antes de iniciar se precisar manter os dados existentes.
 
 Gere cada segredo com:
 
@@ -147,11 +151,13 @@ Em uma VPS, com [PM2](https://pm2.keymetrics.io/):
 ```bash
 npm run install:all
 npm run build:frontend
-pm2 start src/index.js --name eaebot
-pm2 start "npm run start:frontend" --name eaebot-painel
+pm2 start src/index.js --name konteiner
+pm2 start "npm run start:frontend" --name konteiner-painel
 ```
 
 Use HTTPS e troque `REDIRECT_URI`, `FRONTEND_URL`, `API_URL` e os endereços do painel pelos públicos. Para a Square Cloud, os arquivos `squarecloud.config` do bot e do painel já estão prontos.
+
+Na Square Cloud, publique a raiz do projeto como a aplicação do bot/API e `src/dashboard/frontend` como uma segunda aplicação. Antes de `npm run build:frontend`, configure `NEXT_PUBLIC_BACKEND_URL`, `NEXT_PUBLIC_API_URL` e `NEXT_PUBLIC_GUILD_ID` com os valores de produção; envie o build `.next` junto com o painel, sem `node_modules` ou arquivos `.env.local`. A aplicação do bot/API aceita `MONGO_URL` e `MONGO_CERT_PATH` definidos ao conectar um MongoDB da Square Cloud.
 
 ## Atualizar
 
@@ -206,7 +212,7 @@ Inicie com `ENVIAR_EMOJIS_APP=true` ou envie os arquivos pela página **Emojis**
     <source media="(max-width: 640px) and (prefers-color-scheme: light)" srcset="https://api.eae.bio/api/discord-card/687022032726392839?tema=eae-fita&amp;layout=compacto">
     <source media="(max-width: 640px)" srcset="https://api.eae.bio/api/discord-card/687022032726392839?tema=eae-tira&amp;layout=compacto">
     <source media="(prefers-color-scheme: light)" srcset="https://api.eae.bio/api/discord-card/687022032726392839?tema=eae-fita">
-    <img alt="eaebb no Discord" src="https://api.eae.bio/api/discord-card/687022032726392839?tema=eae-tira" width="820">
+    <img alt="Perfil do autor no Discord" src="https://api.eae.bio/api/discord-card/687022032726392839?tema=eae-tira" width="820">
   </picture>
 </a>
 
@@ -214,4 +220,4 @@ Inicie com `ENVIAR_EMOJIS_APP=true` ou envie os arquivos pela página **Emojis**
 
 ## Licença
 
-Pode usar e modificar de graça. Se publicar no GitHub um projeto feito a partir do eaebot, mencione este repositório com link direto no começo do README. Cópias não são toleradas. Veja [LICENSE](LICENSE).
+Pode usar e modificar de graça. Se publicar no GitHub um projeto feito a partir do eaebot, mencione o repositório original com link direto no começo do README. Cópias não são toleradas. Veja [LICENSE](LICENSE).

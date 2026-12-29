@@ -78,7 +78,7 @@ class Tela {
 		const { cor } = this;
 		this.estado = "iniciando";
 		this.comeco = this.agora();
-		this.escrever(`\n  ${cor.forte("eaebot")}  ${cor.fraco(`v${this.versao}`)}\n`);
+		this.escrever(`\n  ${cor.forte("Konteiner")}  ${cor.fraco(`v${this.versao}`)}\n`);
 		this.limite = setTimeout(() => this.concluir(true), ESPERA_INICIO);
 		this.limite.unref?.();
 		if (this.vivo) {

@@ -7,9 +7,9 @@ type Adesivo = { emoji: string; titulo: string; texto: string; giro: number; che
 
 const ADESIVOS: Adesivo[] = [
 	{ emoji: "protecao", titulo: "Raid barrada", texto: "às 03:14, com a staff dormindo", giro: -5, perto: ["2%", "4%"], longe: ["62%", "9%"] },
-	{ emoji: "heart", titulo: "leo + ana", texto: "tem primeira-dama nova", giro: 6, cheio: true, perto: ["34%", "28%"], longe: ["79%", "25%"] },
+	{ emoji: "heart", titulo: "Alyson + Leo", texto: "tem primeira-dama nova", giro: 6, cheio: true, perto: ["34%", "28%"], longe: ["79%", "25%"] },
 	{ emoji: "msg", titulo: "Chegou um anônimo", texto: "será que é o crush?", giro: -3, perto: ["4%", "56%"], longe: ["58%", "42%"] },
-	{ emoji: "trofeu", titulo: "152h em call", texto: "ana, vai dormir", giro: 4, perto: ["48%", "78%"], longe: ["80%", "54%"] },
+	{ emoji: "trofeu", titulo: "152h em call", texto: "Alyson, vai dormir", giro: 4, perto: ["48%", "78%"], longe: ["80%", "54%"] },
 	{ emoji: "relogio", titulo: "Castigo: 1 hora", texto: "leo floodou de novo", giro: -7, cheio: true, soGrande: true, perto: ["0%", "0%"], longe: ["61%", "71%"] },
 	{ emoji: "star", titulo: "VIP renovado", texto: "mais 30 dias", giro: 8, soGrande: true, perto: ["0%", "0%"], longe: ["81%", "82%"] },
 ];

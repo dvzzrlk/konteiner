@@ -93,7 +93,7 @@ async function montarBase(guild) {
 			nivelBoost: guild.premiumTier || 0,
 		},
 		bot: {
-			nome: client.user?.username || "eaebot",
+			nome: client.user?.username || "Konteiner",
 			avatar: client.user?.displayAvatarURL({ size: 128 }) || null,
 			pronto: client.isReady(),
 			ping: client.ws.ping,

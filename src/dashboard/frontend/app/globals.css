@@ -204,11 +204,18 @@
 		container-type: size;
 		z-index: 0;
 	}
-	.fundo-movimento img {
+	.fundo-movimento .fundo-marca {
 		position: absolute;
+		display: flex;
 		width: calc(var(--s) * 1cqmin);
-		max-width: none;
-		height: auto;
+		height: calc(var(--s) * 1cqmin);
+		align-items: center;
+		justify-content: center;
+		font-family: var(--fonte-mono), monospace;
+		font-size: calc(var(--s) * 0.25cqmin);
+		font-weight: 900;
+		letter-spacing: -0.12em;
+		padding-right: 0.12em;
 		margin: calc(var(--s) * -0.5cqmin) 0 0 calc(var(--s) * -0.5cqmin);
 		opacity: var(--o);
 		user-select: none;

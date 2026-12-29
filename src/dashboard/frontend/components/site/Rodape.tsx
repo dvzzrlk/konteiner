@@ -66,7 +66,7 @@ export function Rodape({ situacao }: { situacao: SituacaoBot }) {
 						<span aria-hidden className={cn("h-1.5 w-1.5", situacao === "online" ? "bg-primary" : situacao === "fora" ? "bg-destructive" : "border border-muted-foreground")} />
 						{SITUACAO[situacao]}
 					</span>
-					<span>eaebot · Feito no Brasil</span>
+					<span>Konteiner · Feito no Brasil</span>
 				</div>
 			</div>
 		</footer>

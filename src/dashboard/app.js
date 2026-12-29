@@ -55,7 +55,7 @@ module.exports = async function iniciarDashboard(client) {
 		next();
 	});
 	app.use((req, res, next) => {
-		res.setHeader("X-Powered-By", "eaebot");
+		res.setHeader("X-Powered-By", "Konteiner");
 
 		let frontendUrl =
 			process.env.FRONTEND_SEPARADO === "true"
@@ -129,9 +129,9 @@ module.exports = async function iniciarDashboard(client) {
 		app.get("/", (req, res) => {
 			res.send(`
 				<html>
-					<head><title>eaebot Backend</title></head>
+					<head><title>Konteiner Backend</title></head>
 					<body>
-						<h1>eaebot Backend Running</h1>
+						<h1>Konteiner Backend Running</h1>
 						<p>Frontend está rodando separadamente em <a href="${frontendUrl}">${frontendUrl}</a></p>
 					</body>
 				</html>
@@ -157,7 +157,7 @@ module.exports = async function iniciarDashboard(client) {
 			passo("api").ok(`${rotas} rotas`);
 			if (usarNextJSInterno) endereco("Painel", local);
 			else {
-				if (process.env.EAEBOT_TERMINAL !== "1" && process.env.FRONTEND_URL) endereco("Painel", process.env.FRONTEND_URL);
+				if (process.env.KONTEINER_TERMINAL !== "1" && process.env.FRONTEND_URL) endereco("Painel", process.env.FRONTEND_URL);
 				endereco("API", local);
 			}
 			await fetch(`http://127.0.0.1:${porta}`).catch(() => {});

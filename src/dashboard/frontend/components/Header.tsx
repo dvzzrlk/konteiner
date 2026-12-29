@@ -9,9 +9,7 @@ import {
 	LayoutDashboard,
 	ChevronDown,
 	Menu,
-	Github,
 	Home,
-	MessageSquare,
 	Terminal,
 } from "lucide-react";
 import Link from "next/link";
@@ -29,7 +27,6 @@ import {
 import { ThemeToggle } from "@/components/ThemeToggle";
 import { useSidebarOptional } from "@/contexts/SidebarContext";
 import { cn } from "@/lib/utils";
-import { LINKS } from "@/components/site/dados";
 import { Marca } from "@/components/marca/Logo";
 
 const getAvatarUrl = (user: any) => {
@@ -50,8 +47,6 @@ const getUserInitials = (user: any) => {
 const homeNav = [
 	{ href: "/comandos", label: "Comandos", icon: Terminal },
 	{ href: "/dashboard", label: "Painel", icon: LayoutDashboard },
-	{ href: LINKS.codigo, label: "GitHub", icon: Github, external: true },
-	{ href: LINKS.discord, label: "Suporte", icon: MessageSquare, external: true },
 ];
 
 export function SimpleHeader() {
@@ -88,7 +83,7 @@ export function SimpleHeader() {
 									<DropdownMenuContent align="start" sideOffset={11} className="w-[calc(100vw-2rem)] max-w-sm divide-y divide-border border-forte p-0 md:hidden">
 										{homeNav.map((item) => (
 											<DropdownMenuItem key={item.href} asChild>
-												<Link href={item.href} target={item.external ? "_blank" : undefined} className="h-14 cursor-pointer px-4 text-base font-bold">
+												<Link href={item.href} className="h-14 cursor-pointer px-4 text-base font-bold">
 													<item.icon className="mr-3 h-4 w-4" />
 													{item.label}
 												</Link>
@@ -99,7 +94,7 @@ export function SimpleHeader() {
 							)}
 
 							<Link href="/" className={cn("shrink-0", isDashboardRoute && isAuthenticated && "md:hidden")}>
-								<Marca tamanho={34} />
+								<Marca tamanho={38} />
 							</Link>
 
 							{!isDashboardRoute && (
@@ -108,7 +103,6 @@ export function SimpleHeader() {
 										<Link
 											key={item.href}
 											href={item.href}
-											target={item.external ? "_blank" : undefined}
 											aria-current={pathname === item.href ? "page" : undefined}
 											className={cn("px-3 py-2 text-sm font-semibold transition-colors hover:text-foreground", pathname === item.href ? "text-foreground underline decoration-2 underline-offset-[6px]" : "text-muted-foreground")}
 										>

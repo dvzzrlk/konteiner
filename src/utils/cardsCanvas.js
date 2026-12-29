@@ -348,21 +348,17 @@ async function avatar(ctx, url, cx, cy, r, { forma = "quadrado", p, anel = 0, br
 	}
 }
 
-const cacheMarca = new Map();
-async function fundoMarca(tema) {
-	if (!cacheMarca.has(tema)) cacheMarca.set(tema, await loadImage(path.join(MARCA, `eae-fundo-${tema === "claro" ? "preto" : "branco"}.webp`)).catch(() => null));
-	return cacheMarca.get(tema);
-}
-
 async function textura(ctx, W, H, tipo, cor, claro) {
 	if (tipo === "nenhuma") return;
 	if (tipo === "eae") {
-		const img = await fundoMarca(claro ? "claro" : "escuro");
-		if (!img) return;
 		const lado = Math.max(H * 1.5, W * 0.62);
 		ctx.save();
 		ctx.globalAlpha = claro ? 0.14 : 0.17;
-		ctx.drawImage(img, W - lado * 0.78, H * 0.42 - lado / 2, lado, lado);
+		ctx.fillStyle = cor;
+		ctx.font = `900 ${lado * 0.28}px sans-serif`;
+		ctx.textAlign = "center";
+		ctx.textBaseline = "middle";
+		ctx.fillText("KTN", W - lado * 0.45, H * 0.42);
 		ctx.restore();
 		return;
 	}

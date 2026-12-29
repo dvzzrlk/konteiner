@@ -16,13 +16,15 @@ function hostsDaUrl(uri) {
 		.filter(Boolean);
 }
 
-function lerCertificados(pasta = PASTA_CERTIFICADOS) {
-	if (!fs.existsSync(pasta)) return [];
-	return fs
-		.readdirSync(pasta)
-		.filter((arq) => arq.toLowerCase().endsWith(".pem"))
-		.map((arq) => {
-			const arquivo = path.join(pasta, arq);
+function lerCertificados(origem = PASTA_CERTIFICADOS) {
+	if (!fs.existsSync(origem)) return [];
+	const arquivos = fs.statSync(origem).isDirectory()
+		? fs.readdirSync(origem)
+				.filter((arq) => arq.toLowerCase().endsWith(".pem"))
+				.map((arq) => path.join(origem, arq))
+		: [origem];
+	return arquivos
+		.map((arquivo) => {
 			try {
 				const x509 = new crypto.X509Certificate(fs.readFileSync(arquivo));
 				return { arquivo, x509 };
@@ -33,12 +35,12 @@ function lerCertificados(pasta = PASTA_CERTIFICADOS) {
 		.filter(Boolean);
 }
 
-function opcoesTls(uri, pasta = PASTA_CERTIFICADOS) {
+function opcoesTls(uri, origem = process.env.MONGO_CERT_PATH || PASTA_CERTIFICADOS) {
 	const hosts = hostsDaUrl(uri);
 	if (hosts.length === 0) return { opcoes: {}, certificado: null };
 
 	const agora = Date.now();
-	const cert = lerCertificados(pasta).find(
+	const cert = lerCertificados(origem).find(
 		({ x509 }) =>
 			hosts.every((h) => x509.checkHost(h)) &&
 			new Date(x509.validTo).getTime() > agora
@@ -59,7 +61,7 @@ function opcoesTls(uri, pasta = PASTA_CERTIFICADOS) {
 		opcoes: {},
 		certificado: null,
 		erro: exige
-			? `O banco (${hosts.join(", ")}) exige certificado, mas nenhum .pem válido para ele foi encontrado em ${pasta}. Envie o arquivo junto com o deploy.`
+			? `O banco (${hosts.join(", ")}) exige certificado, mas nenhum .pem válido para ele foi encontrado em ${origem}. Envie o arquivo junto com o deploy.`
 			: undefined,
 	};
 }

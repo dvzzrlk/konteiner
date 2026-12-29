@@ -1,5 +1,5 @@
 {
-	"name": "eaebot",
+	"name": "konteiner",
 	"version": "1.0.0",
 	"description": "Bot de Discord com API e painel web para proteção, moderação, tickets, social e staff.",
 	"main": "src/index.js",
@@ -20,7 +20,7 @@
 		"url": "git+https://github.com/brunnoxw/eaebot.git"
 	},
 	"keywords": [],
-	"author": "brunno",
+	"author": "Alyson",
 	"license": "SEE LICENSE IN LICENSE",
 	"type": "commonjs",
 	"bugs": {

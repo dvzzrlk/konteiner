@@ -20,6 +20,7 @@ if (usarEnvLocal) {
   process.env.NODE_ENV ??= "production";
   process.env.FRONTEND_SEPARADO ??= "true";
 }
+process.env.DATABASE ||= process.env.MONGO_URL;
 require("./utils/functions");
 const faltando = ["TOKEN", "DATABASE", "ID_SERVIDOR", "ID_BOT"].filter((v) => !process.env[v]);
 if (faltando.length > 0) {
@@ -31,7 +32,7 @@ if (faltando.length > 0) {
   });
 }
 passo("config").ok(usarEnvLocal ? ".env.local" : ".env");
-process.title = "eaebot";
+process.title = "Konteiner";
 const {
   Client,
   Collection,

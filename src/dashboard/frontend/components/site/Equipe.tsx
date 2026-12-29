@@ -9,7 +9,7 @@ import { cn } from "@/lib/utils";
 
 export interface Desenvolvedor {
 	id?: string;
-	id_discord: string;
+	id_discord?: string;
 	nome: string;
 	username?: string;
 	global_name?: string;
@@ -67,7 +67,7 @@ function LinhaDev({ dev }: { dev: Desenvolvedor }) {
 						)}
 					</div>
 					{dev.username?.trim() && <p className="mt-1 font-mono text-sm text-muted-foreground">@{dev.username}</p>}
-					<p className="mt-5 max-w-xl text-lg leading-relaxed">“{dev.frase_fav || `${cargos[0]?.nome || "Dev"} do eaebot`}”</p>
+					<p className="mt-5 max-w-xl text-lg leading-relaxed">“{dev.frase_fav || `${cargos[0]?.nome || "Dev"} do Konteiner`}”</p>
 				</div>
 				<div className="flex flex-wrap items-end justify-between gap-5">
 					<ul className="flex flex-wrap gap-1.5">

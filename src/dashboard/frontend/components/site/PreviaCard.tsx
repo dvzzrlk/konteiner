@@ -32,7 +32,7 @@ export function PreviaCard() {
 					</Campo>
 				</div>
 				<div className="flex min-w-0 flex-col justify-center bg-background py-4 lg:col-span-7 lg:min-h-[600px]">
-					<Mensagem cena={tipo} quando="Hoje às 21:30" imagem={CARDS[modelo][tipo]} uso={tipo === "tempocall" ? { autor: "ana", comando: "/tempocall" } : undefined} />
+					<Mensagem cena={tipo} quando="Hoje às 21:30" imagem={CARDS[modelo][tipo]} uso={tipo === "tempocall" ? { autor: "Alyson", comando: "/tempocall" } : undefined} />
 				</div>
 			</div>
 		</Secao>
