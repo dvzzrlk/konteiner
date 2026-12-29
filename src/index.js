@@ -166,7 +166,7 @@ client.once(Events.ClientReady, async () => {
   }
   passo("discord").ok(`${client.user.username} em ${textoLimpo(guild.name) || guild.id}`);
   diagnosticar({ client, guild, db: require("mongoose").connection.db });
-  let servidor = await client.database.servidor.findOne({
+  const idServidor = String(process.env.ID_SERVIDOR).trim();   let servidor = await client.database.servidor.findOne({ guildID: idServidor });   if (!servidor) {     try {       servidor = await client.database.servidor.findOneAndUpdate(         { guildID: idServidor },         { $setOnInsert: { guildID: idServidor } },         { upsert: true, new: true }       );     } catch (e) {       if (e.code !== 11000) throw e;       servidor = await client.database.servidor.findOne({ guildID: idServidor });     }   }   if (!servidor) {     log.aviso("banco", "Registro do servidor não encontrado, algumas funções podem falhar");   }({     guildID: process.env.ID_SERVIDOR,   });   if (!servidor) {     servidor = new client.database.servidor({       guildID: process.env.ID_SERVIDOR,     });     await servidor.save();   }({
     guildID: process.env.ID_SERVIDOR,
   });
   if (!servidor) {
